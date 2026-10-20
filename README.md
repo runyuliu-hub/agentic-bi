@@ -15,6 +15,21 @@ python scripts/prepare_bird.py
 python scripts/smoke_test.py
 ```
 
+## Shared project notebook
+
+Open `notebooks/agentic_bi_project.ipynb` in the VS Code Remote-SSH window and choose
+`.venv/bin/python` as the kernel. Run the notebook top-to-bottom to rebuild and validate the
+BIRD inputs, inspect dataset quality and schema coverage, and expose these handoff variables:
+
+```python
+train_samples      # 6,601 training metadata records
+dev_samples        # 500 Mini-Dev records with SQLite paths and schemas
+database_schemas   # profiles for the 11 Mini-Dev databases
+```
+
+The notebook deliberately leaves clearly labeled sections for the team's baseline, proposed
+model, evaluation, and results. Generated data and figures remain ignored by Git.
+
 The default download is only the official 500-example SQLite Mini-Dev package. The second command adds the 6,601-example filtered training metadata (about 3 MB). The much larger training database archive is deliberately not downloaded automatically; the model pipeline will need it when schema-grounded fine-tuning begins.
 
 On a machine with sufficient storage, prepare the full schema-grounded training set with:
@@ -31,6 +46,7 @@ data/bird/prepared/
 ├── mini_dev.jsonl       # 500 evaluation examples with database paths
 ├── pilot_50.jsonl       # deterministic development subset
 ├── train_metadata.jsonl # 6,601 filtered training examples (when downloaded)
+├── database_schemas.json # reusable Mini-Dev schema and database profiles
 └── manifest.json        # counts, hashes, database inventory
 ```
 

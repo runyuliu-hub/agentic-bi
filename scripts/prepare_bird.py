@@ -7,7 +7,15 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from agentic_bi.bird import deterministic_subset, find_databases, load_records, schema_for_database
+from agentic_bi.bird import (
+    deterministic_subset,
+    find_databases,
+    foreign_keys_for_database,
+    load_records,
+    row_counts_for_database,
+    schema_for_database,
+    schema_to_text,
+)
 
 
 def write_jsonl(path: Path, records: list[dict]) -> None:
@@ -33,20 +41,45 @@ def main() -> None:
         raise ValueError(f"Missing SQLite databases for: {', '.join(missing)}")
 
     schema_cache = {db_id: schema_for_database(path) for db_id, path in databases.items()}
+    schema_text_cache = {db_id: schema_to_text(schema) for db_id, schema in schema_cache.items()}
+    database_profiles = {
+        db_id: {
+            "database_path": str(path.relative_to(Path.cwd().resolve())),
+            "schema": schema_cache[db_id],
+            "schema_text": schema_text_cache[db_id],
+            "foreign_keys": foreign_keys_for_database(path),
+            "row_counts": row_counts_for_database(path),
+        }
+        for db_id, path in databases.items()
+    }
     prepared = []
-    for row in records:
+    for index, row in enumerate(records):
         item = dict(row)
+        item["sample_id"] = f"mini_dev_{row.get('question_id', index)}"
+        item["split"] = "mini_dev"
         item["database_path"] = str(databases[row["db_id"]].relative_to(Path.cwd().resolve()))
         item["schema"] = schema_cache[row["db_id"]]
+        item["schema_text"] = schema_text_cache[row["db_id"]]
+        item["target_sql"] = item["SQL"]
         prepared.append(item)
 
     args.output.mkdir(parents=True, exist_ok=True)
     write_jsonl(args.output / "mini_dev.jsonl", prepared)
     write_jsonl(args.output / "pilot_50.jsonl", deterministic_subset(prepared, args.pilot_size, "agentic-bi-v1"))
+    (args.output / "database_schemas.json").write_text(
+        json.dumps(database_profiles, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     train_path = args.raw / "train_metadata/data/train-00000-of-00001.jsonl"
     train_records = load_records(train_path) if train_path.exists() else []
     if train_records:
-        write_jsonl(args.output / "train_metadata.jsonl", train_records)
+        prepared_train_metadata = []
+        for index, row in enumerate(train_records):
+            item = dict(row)
+            item["sample_id"] = f"train_{index}"
+            item["split"] = "train_metadata"
+            item["target_sql"] = item["SQL"]
+            prepared_train_metadata.append(item)
+        write_jsonl(args.output / "train_metadata.jsonl", prepared_train_metadata)
     train_database_root = args.raw / "train_databases"
     train_databases = find_databases(train_database_root) if train_database_root.exists() else {}
     if train_records and train_databases:
@@ -73,6 +106,11 @@ def main() -> None:
         "prepared_train_records": len(train_records) if train_databases else 0,
         "train_database_count": len(train_databases),
         "database_count": len({row["db_id"] for row in records}),
+        "database_profile_count": len(database_profiles),
+        "duplicate_mini_dev_questions": len(records)
+        - len({str(row.get("question", "")).strip().casefold() for row in records}),
+        "duplicate_train_questions": len(train_records)
+        - len({str(row.get("question", "")).strip().casefold() for row in train_records}),
         "difficulty": dict(sorted(Counter(row.get("difficulty", "unknown") for row in records).items())),
     }
     (args.output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

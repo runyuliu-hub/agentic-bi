@@ -50,6 +50,63 @@ def schema_for_database(path: Path) -> dict[str, list[dict[str, Any]]]:
         }
 
 
+def foreign_keys_for_database(path: Path) -> dict[str, list[dict[str, str]]]:
+    """Return table-level foreign-key relationships from a SQLite database."""
+    uri = f"file:{path.resolve()}?mode=ro"
+    with sqlite3.connect(uri, uri=True) as connection:
+        tables = [
+            row[0]
+            for row in connection.execute(
+                "SELECT name FROM sqlite_master "
+                "WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+            )
+        ]
+        foreign_keys: dict[str, list[dict[str, str]]] = {}
+        for table in tables:
+            escaped = table.replace(chr(34), chr(34) * 2)
+            foreign_keys[table] = [
+                {
+                    "from_column": str(row[3]),
+                    "to_table": str(row[2]),
+                    "to_column": str(row[4]),
+                }
+                for row in connection.execute(f'PRAGMA foreign_key_list("{escaped}")')
+            ]
+        return foreign_keys
+
+
+def row_counts_for_database(path: Path) -> dict[str, int]:
+    """Count rows in each user table without opening the database for writes."""
+    uri = f"file:{path.resolve()}?mode=ro"
+    with sqlite3.connect(uri, uri=True) as connection:
+        tables = [
+            row[0]
+            for row in connection.execute(
+                "SELECT name FROM sqlite_master "
+                "WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+            )
+        ]
+        counts: dict[str, int] = {}
+        for table in tables:
+            escaped = table.replace(chr(34), chr(34) * 2)
+            counts[table] = int(connection.execute(f'SELECT COUNT(*) FROM "{escaped}"').fetchone()[0])
+        return counts
+
+
+def schema_to_text(schema: dict[str, list[dict[str, Any]]]) -> str:
+    """Create a compact, deterministic text representation for model prompts."""
+    rendered_tables = []
+    for table, columns in sorted(schema.items()):
+        rendered_columns = []
+        for column in columns:
+            label = f"{column['name']} {column['type'] or 'UNKNOWN'}"
+            if column.get("primary_key"):
+                label += " PRIMARY KEY"
+            rendered_columns.append(label)
+        rendered_tables.append(f"{table}({', '.join(rendered_columns)})")
+    return "; ".join(rendered_tables)
+
+
 def deterministic_subset(records: list[dict[str, Any]], size: int, seed: str) -> list[dict[str, Any]]:
     def rank(record: dict[str, Any]) -> str:
         identity = str(record.get("question_id", record.get("question", "")))

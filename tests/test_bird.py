@@ -1,7 +1,15 @@
 import json
 import sqlite3
 
-from agentic_bi.bird import deterministic_subset, find_databases, load_records, schema_for_database
+from agentic_bi.bird import (
+    deterministic_subset,
+    find_databases,
+    foreign_keys_for_database,
+    load_records,
+    row_counts_for_database,
+    schema_for_database,
+    schema_to_text,
+)
 
 
 def test_data_helpers(tmp_path):
@@ -15,6 +23,10 @@ def test_data_helpers(tmp_path):
 
     assert len(load_records(records_path)) == 2
     assert find_databases(tmp_path)["toy"] == database.resolve()
-    assert schema_for_database(database)["people"][0]["name"] == "id"
+    schema = schema_for_database(database)
+    assert schema["people"][0]["name"] == "id"
+    assert row_counts_for_database(database)["people"] == 0
+    assert foreign_keys_for_database(database)["people"] == []
+    assert schema_to_text(schema) == "people(id INTEGER PRIMARY KEY, name TEXT)"
     assert len(deterministic_subset(load_records(records_path), 1, "seed")) == 1
 

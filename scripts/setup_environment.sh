@@ -32,7 +32,7 @@ fi
 
 source "$VENV/bin/activate"
 python -m pip install --upgrade pip setuptools wheel
-python -m pip install "$ROOT[dev]"
+python -m pip install "$ROOT[dev,notebook]"
 
 if [[ "$MODE" == "gpu" ]]; then
   if ! command -v nvidia-smi >/dev/null 2>&1; then
