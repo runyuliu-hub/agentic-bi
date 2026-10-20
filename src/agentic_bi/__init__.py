@@ -1,0 +1,2 @@
+"""Agentic BI project utilities."""
+

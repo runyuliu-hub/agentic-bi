@@ -1,0 +1,17 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.env
+*.pem
+
+# BIRD data, model weights, and generated outputs must not be committed.
+data/bird/
+checkpoints/
+outputs/
+results/*
+!results/.gitkeep
+

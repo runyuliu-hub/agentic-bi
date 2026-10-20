@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-bi"
+version = "0.1.0"
+description = "Reproducible BIRD data and environment pipeline for Agentic BI"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "gdown>=5.2,<6",
+  "huggingface-hub>=0.30,<2",
+  "PyYAML>=6,<7",
+  "tqdm>=4.66,<5",
+]
+
+[project.optional-dependencies]
+ml = [
+  "accelerate>=1.2,<2",
+  "bitsandbytes>=0.45,<1",
+  "datasets>=3.2,<6",
+  "peft>=0.14,<1",
+  "safetensors>=0.4,<1",
+  "sentencepiece>=0.2,<1",
+  "transformers>=4.48,<6",
+  "trl>=0.13,<2",
+]
+dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
