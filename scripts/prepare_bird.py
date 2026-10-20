@@ -47,12 +47,31 @@ def main() -> None:
     train_records = load_records(train_path) if train_path.exists() else []
     if train_records:
         write_jsonl(args.output / "train_metadata.jsonl", train_records)
+    train_database_root = args.raw / "train_databases"
+    train_databases = find_databases(train_database_root) if train_database_root.exists() else {}
+    if train_records and train_databases:
+        missing_train = sorted({row["db_id"] for row in train_records} - train_databases.keys())
+        if missing_train:
+            raise ValueError(f"Missing training databases for: {', '.join(missing_train)}")
+        train_schema_cache = {
+            db_id: schema_for_database(path) for db_id, path in train_databases.items()
+        }
+        prepared_train = []
+        for row in train_records:
+            item = dict(row)
+            database = train_databases[row["db_id"]]
+            item["database_path"] = str(database.relative_to(Path.cwd().resolve()))
+            item["schema"] = train_schema_cache[row["db_id"]]
+            prepared_train.append(item)
+        write_jsonl(args.output / "train.jsonl", prepared_train)
     source_hash = hashlib.sha256(questions.read_bytes()).hexdigest()
     manifest = {
         "source_sha256": source_hash,
         "records": len(prepared),
         "pilot_records": args.pilot_size,
         "train_metadata_records": len(train_records),
+        "prepared_train_records": len(train_records) if train_databases else 0,
+        "train_database_count": len(train_databases),
         "database_count": len({row["db_id"] for row in records}),
         "difficulty": dict(sorted(Counter(row.get("difficulty", "unknown") for row in records).items())),
     }

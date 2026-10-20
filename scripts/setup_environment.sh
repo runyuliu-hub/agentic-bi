@@ -16,13 +16,23 @@ if not ((3, 10) <= sys.version_info[:2] < (3, 13)):
     raise SystemExit("Python 3.10-3.12 is required")
 PY
 
-if [[ ! -d "$ROOT/.venv" ]]; then
-  "$PYTHON_BIN" -m venv "$ROOT/.venv"
+if [[ "$MODE" == "gpu" ]]; then
+  VENV="$ROOT/.venv-gpu"
+else
+  VENV="$ROOT/.venv"
 fi
 
-source "$ROOT/.venv/bin/activate"
+if [[ ! -d "$VENV" ]]; then
+  if [[ "$MODE" == "gpu" ]]; then
+    "$PYTHON_BIN" -m venv --system-site-packages "$VENV"
+  else
+    "$PYTHON_BIN" -m venv "$VENV"
+  fi
+fi
+
+source "$VENV/bin/activate"
 python -m pip install --upgrade pip setuptools wheel
-python -m pip install -e "$ROOT[dev]"
+python -m pip install "$ROOT[dev]"
 
 if [[ "$MODE" == "gpu" ]]; then
   if ! command -v nvidia-smi >/dev/null 2>&1; then
@@ -33,8 +43,8 @@ if [[ "$MODE" == "gpu" ]]; then
     echo "PyTorch CUDA is not ready. Install the PyTorch wheel matching this EC2 CUDA driver, then rerun." >&2
     exit 1
   fi
-  python -m pip install -e "$ROOT[ml]"
+  python -m pip install "$ROOT[ml]"
 fi
 
-echo "Ready. Activate with: source $ROOT/.venv/bin/activate"
+echo "Ready. Activate with: source $VENV/bin/activate"
 

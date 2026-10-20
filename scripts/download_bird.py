@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download official BIRD assets. Large training databases are intentionally excluded."""
+"""Download official BIRD assets without committing them to Git."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ MINI_DEV_JSON = (
     "data/mini_dev_sqlite-00000-of-00001.json?download=true"
 )
 MINI_DEV_DRIVE_ID = "13VLWIwpw5E3d5DUkMvzw7hvHE67a4XkG"
+TRAIN_DATABASES_URL = "https://bird-bench.oss-cn-beijing.aliyuncs.com/train.zip"
 
 
 def sha256(path: Path) -> str:
@@ -80,14 +81,29 @@ def download_train_metadata(raw: Path) -> None:
     )
 
 
+def download_train_databases(raw: Path) -> None:
+    archive = raw / "train_databases.zip"
+    extracted = raw / "train_databases"
+    print("Downloading the complete BIRD training database archive. This is a large download.")
+    download_url(TRAIN_DATABASES_URL, archive)
+    if not extracted.exists():
+        extracted.mkdir(parents=True)
+        safe_extract(archive, extracted)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--mini-dev", action="store_true", help="download 500-example Mini-Dev")
     parser.add_argument("--train-metadata", action="store_true", help="download filtered train metadata")
+    parser.add_argument(
+        "--train-databases",
+        action="store_true",
+        help="download and extract the large official training database archive",
+    )
     parser.add_argument("--archive", type=Path, help="reuse an existing Mini-Dev ZIP")
     parser.add_argument("--root", type=Path, default=Path("data/bird/raw"))
     args = parser.parse_args()
-    if not args.mini_dev and not args.train_metadata:
+    if not args.mini_dev and not args.train_metadata and not args.train_databases:
         args.mini_dev = True
     raw = args.root.resolve()
     raw.mkdir(parents=True, exist_ok=True)
@@ -95,6 +111,8 @@ def main() -> None:
         download_mini_dev(raw, args.archive)
     if args.train_metadata:
         download_train_metadata(raw)
+    if args.train_databases:
+        download_train_databases(raw)
     files = {str(p.relative_to(raw)): sha256(p) for p in raw.rglob("*") if p.is_file()}
     (raw / "download_manifest.json").write_text(
         json.dumps({"sha256": files}, indent=2, sort_keys=True) + "\n", encoding="utf-8"

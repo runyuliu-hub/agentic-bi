@@ -17,6 +17,13 @@ python scripts/smoke_test.py
 
 The default download is only the official 500-example SQLite Mini-Dev package. The second command adds the 6,601-example filtered training metadata (about 3 MB). The much larger training database archive is deliberately not downloaded automatically; the model pipeline will need it when schema-grounded fine-tuning begins.
 
+On a machine with sufficient storage, prepare the full schema-grounded training set with:
+
+```bash
+python scripts/download_bird.py --train-databases
+python scripts/prepare_bird.py
+```
+
 ## Expected prepared files
 
 ```text
@@ -33,10 +40,13 @@ Clone this same private repository on each teammate's EC2 instance, run the setu
 
 ```bash
 ./scripts/setup_environment.sh gpu
+source .venv-gpu/bin/activate
 python scripts/smoke_test.py --gpu
 ```
 
 The GPU setup preserves a working PyTorch/CUDA installation supplied by an AWS Deep Learning AMI. If PyTorch is absent, install the wheel matching the instance's CUDA version first, then rerun the script.
+
+See [`docs/AWS_VSCODE.md`](docs/AWS_VSCODE.md) for the EC2 and VS Code Remote-SSH handoff.
 
 ## Data sources
 
