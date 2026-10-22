@@ -27,10 +27,23 @@ dev_samples        # 500 Mini-Dev records with SQLite paths and schemas
 database_schemas   # profiles for the 11 Mini-Dev databases
 ```
 
-The notebook deliberately leaves clearly labeled sections for the team's baseline, proposed
-model, evaluation, and results. Generated data and figures remain ignored by Git.
+Section 8 implements the zero-shot Llama Baseline workflow; Section 10 displays saved
+official BIRD evaluation results and evaluates existing predictions when explicitly enabled.
+GPU inference and Baseline evaluation default to disabled. Use the `.venv-gpu` kernel on
+a prepared GPU host for inference. Sections 9 and 11 remain reserved for the team's
+proposed model and results.
+Generated data and figures remain ignored by Git.
 
-The default download is only the official 500-example SQLite Mini-Dev package. The second command adds the 6,601-example filtered training metadata (about 3 MB). The much larger training database archive is deliberately not downloaded automatically; the model pipeline will need it when schema-grounded fine-tuning begins.
+The official EX pipeline is integrated with read-only SQLite protection. The saved full
+Gold sanity check scored **498/500 (99.60%)** with a 30-second limit per Prediction/Gold pair;
+two pairs timed out. This checks the pipeline and is not Llama accuracy. See
+[`docs/BIRD_EVALUATION.md`](docs/BIRD_EVALUATION.md) for evaluator setup, commands, and logs.
+Saved reports and datasets must be copied or recreated on a new host because Git excludes them.
+
+The Mini-Dev download contains the original 500 examples across 11 SQLite databases.
+The training metadata command adds 6,601 filtered examples (about 3 MB). The much larger
+training database archive is deliberately not downloaded automatically; the model pipeline
+will need it when schema-grounded fine-tuning begins.
 
 On a machine with sufficient storage, prepare the full schema-grounded training set with:
 
@@ -63,6 +76,7 @@ python scripts/smoke_test.py --gpu
 The GPU setup preserves a working PyTorch/CUDA installation supplied by an AWS Deep Learning AMI. If PyTorch is absent, install the wheel matching the instance's CUDA version first, then rerun the script.
 
 See [`docs/AWS_VSCODE.md`](docs/AWS_VSCODE.md) for the EC2 and VS Code Remote-SSH handoff.
+Team onboarding and branch conventions are in [`docs/TEAM_SETUP.md`](docs/TEAM_SETUP.md).
 
 ## Data sources
 
