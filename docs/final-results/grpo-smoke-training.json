@@ -1,0 +1,11 @@
+{
+  "prompts": 8,
+  "updates": 2,
+  "mixed_groups": 2,
+  "skipped": 0,
+  "scored_candidates": 32,
+  "correct_candidates": 24,
+  "adapter_sha256": "03151303db717e22cfa9d0e27fda94281d5f1aeb9d942596a47e1dfae50eb81a",
+  "elapsed_seconds": 185.75,
+  "peak_cuda_mib": 20284
+}

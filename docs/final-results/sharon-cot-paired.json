@@ -1,0 +1,45 @@
+{
+  "no_examples_to_cot": {
+    "improved_ids": [
+      "mini_dev_24",
+      "mini_dev_414",
+      "mini_dev_72",
+      "mini_dev_960"
+    ],
+    "regressed_ids": [
+      "mini_dev_462"
+    ],
+    "net_correct_change": 3
+  },
+  "no_examples_to_cot_few_shot": {
+    "improved_ids": [
+      "mini_dev_414",
+      "mini_dev_72",
+      "mini_dev_960"
+    ],
+    "regressed_ids": [
+      "mini_dev_472"
+    ],
+    "net_correct_change": 2
+  },
+  "fixed_two_to_cot_few_shot": {
+    "improved_ids": [
+      "mini_dev_72",
+      "mini_dev_960"
+    ],
+    "regressed_ids": [
+      "mini_dev_472"
+    ],
+    "net_correct_change": 1
+  },
+  "cot_to_cot_few_shot": {
+    "improved_ids": [
+      "mini_dev_462"
+    ],
+    "regressed_ids": [
+      "mini_dev_24",
+      "mini_dev_472"
+    ],
+    "net_correct_change": -1
+  }
+}

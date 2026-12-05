@@ -62,7 +62,7 @@ See [the learning curves](final-results/round2-learning-curves.png) for QLoRA lo
 
 ## GRPO provenance
 
-The GRPO run initialized from Round 2 `best-step-564`, sampled four SQL candidates per training prompt, and updated only the LoRA weights when candidates had different execution rewards. The run resumed from `adapter-3600` and covered all 5,985 training prompts. The final integration archive preserves the final and intermediate adapters, run manifests, group logs, and greedy evaluations. The source used for final inference is in `scripts/run_integrated.py`; see the archive for the original launcher and logs.
+The GRPO run initialized from Round 2 `best-step-564`, sampled four SQL candidates per training prompt, and updated only the LoRA weights when candidates had different execution rewards. The run resumed from `adapter-3600` and covered all 5,985 training prompts. The final integration archive preserves the final and intermediate adapters, run manifests, group logs, and greedy evaluations. The repository includes the [original GRPO training code](../scripts/round7_grpo.py), the [archived resume launcher](../scripts/round7_grpo_resume.sh), and the [smoke-test summary](final-results/grpo-smoke-training.json). The [final inference entry point](../scripts/run_integrated.py) evaluates the integrated variants.
 
 ## Additional team comparisons
 
@@ -70,13 +70,15 @@ The QLoRA repair study reused A2 and the same 57 failed queries. The confidence 
 
 | QLoRA repair variant | Correct / 500 | EX |
 | --- | ---: | ---: |
-| No examples (A3) | 242 | 48.4% |
-| Fixed two examples | 243 | 48.6% |
-| Error-matched two examples | 243 | 48.6% |
-| Two-stage repair | 245 | 49.0% |
-| Two-stage repair with two examples | 244 | 48.8% |
+| [No examples (A3)](final-results/sharon-icl-no-examples.json) | 242 | 48.4% |
+| [Fixed two examples](final-results/sharon-icl-fixed-two.json) | 243 | 48.6% |
+| [Error-matched two examples](final-results/sharon-icl-matched-two.json) | 243 | 48.6% |
+| [Two-stage repair](final-results/sharon-cot.json) | 245 | 49.0% |
+| [Two-stage repair with two examples](final-results/sharon-cot-few-shot.json) | 244 | 48.8% |
 
-The alternative fine-tuning study reported 26.0% EX for prefix tuning, 43.2% for the width-32 bottleneck, 45.8% for the width-320 bottleneck, and 17.4% for last-layer fine-tuning. These are single-generation scores from the contributor report. The original run logs were on temporary storage and were unavailable for independent re-scoring.
+The original paired comparisons record which question IDs changed for [one-pass prompting](final-results/sharon-icl-paired.json) and [two-stage repair](final-results/sharon-cot-paired.json). The EC2 recovery located the evaluation outputs and prompt manifests. The standalone repair-study scripts could not be located. The final inference entry point contains the two-stage repair implementation used in the integrated run.
+
+The alternative fine-tuning study reported 26.0% EX for prefix tuning, 43.2% for the width-32 bottleneck, 45.8% for the width-320 bottleneck, and 17.4% for last-layer fine-tuning. These are single-generation scores from the contributor report. The recovered source includes [prefix tuning](../scripts/round3_prefix_train.py), the [width-32 bottleneck](../scripts/round4_adapter_train.py), [last-layer fine-tuning](../scripts/round5_last_layer_train.py), and the [width-320 bottleneck](../scripts/round6_bottleneck_320_train.py), with their model, launch, and evaluation scripts alongside them. The original run logs were on temporary storage and were unavailable for independent re-scoring.
 
 ## Committed evidence
 

@@ -1,0 +1,97 @@
+{
+  "no_examples_to_fixed_two": {
+    "improved_ids": [
+      "mini_dev_414"
+    ],
+    "regressed_ids": [],
+    "net_correct_change": 1,
+    "sql_changed_ids": [
+      "mini_dev_1094",
+      "mini_dev_1134",
+      "mini_dev_1238",
+      "mini_dev_1387",
+      "mini_dev_173",
+      "mini_dev_24",
+      "mini_dev_414",
+      "mini_dev_427",
+      "mini_dev_484",
+      "mini_dev_487",
+      "mini_dev_528",
+      "mini_dev_604",
+      "mini_dev_72",
+      "mini_dev_743",
+      "mini_dev_94",
+      "mini_dev_962",
+      "mini_dev_994"
+    ],
+    "execution_gained_ids": [
+      "mini_dev_1134",
+      "mini_dev_1238",
+      "mini_dev_414"
+    ],
+    "execution_lost_ids": [
+      "mini_dev_1387",
+      "mini_dev_173",
+      "mini_dev_484",
+      "mini_dev_604",
+      "mini_dev_743"
+    ]
+  },
+  "no_examples_to_matched_two": {
+    "improved_ids": [
+      "mini_dev_414"
+    ],
+    "regressed_ids": [],
+    "net_correct_change": 1,
+    "sql_changed_ids": [
+      "mini_dev_1094",
+      "mini_dev_1238",
+      "mini_dev_1387",
+      "mini_dev_1484",
+      "mini_dev_24",
+      "mini_dev_414",
+      "mini_dev_427",
+      "mini_dev_487",
+      "mini_dev_528",
+      "mini_dev_604",
+      "mini_dev_72",
+      "mini_dev_743",
+      "mini_dev_94",
+      "mini_dev_994"
+    ],
+    "execution_gained_ids": [
+      "mini_dev_1238",
+      "mini_dev_414"
+    ],
+    "execution_lost_ids": [
+      "mini_dev_1387",
+      "mini_dev_604",
+      "mini_dev_743",
+      "mini_dev_94"
+    ]
+  },
+  "fixed_two_to_matched_two": {
+    "improved_ids": [],
+    "regressed_ids": [],
+    "net_correct_change": 0,
+    "sql_changed_ids": [
+      "mini_dev_1094",
+      "mini_dev_1134",
+      "mini_dev_1484",
+      "mini_dev_173",
+      "mini_dev_24",
+      "mini_dev_484",
+      "mini_dev_72",
+      "mini_dev_94",
+      "mini_dev_962"
+    ],
+    "execution_gained_ids": [
+      "mini_dev_173",
+      "mini_dev_484"
+    ],
+    "execution_lost_ids": [
+      "mini_dev_1134",
+      "mini_dev_94"
+    ]
+  }
+}
