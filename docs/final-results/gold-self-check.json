@@ -1,0 +1,36 @@
+{
+  "mode": "gold",
+  "subset": "full",
+  "official_commit": "abd11b6db92a1c9f809b32f7564c7c71b34d67f0",
+  "sample_count": 500,
+  "metrics": {
+    "simple": {
+      "count": 148,
+      "correct": 148,
+      "ex_percent": 100.0
+    },
+    "moderate": {
+      "count": 250,
+      "correct": 249,
+      "ex_percent": 99.6
+    },
+    "challenging": {
+      "count": 102,
+      "correct": 101,
+      "ex_percent": 99.01960784313727
+    },
+    "overall": {
+      "count": 500,
+      "correct": 498,
+      "ex_percent": 99.6
+    }
+  },
+  "prediction_executed": 498,
+  "gold_executed": 498,
+  "failed_count": 2,
+  "generation_status_counts": {
+    "gold_sanity": 500
+  },
+  "sources_and_databases_unchanged": true,
+  "finished_at_utc": "2026-11-27T11:15:19.184321+00:00"
+}

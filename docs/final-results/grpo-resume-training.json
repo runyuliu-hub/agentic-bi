@@ -1,0 +1,12 @@
+{
+  "prompts": 2385,
+  "epoch_prompts_completed": 5985,
+  "updates": 355,
+  "mixed_groups": 355,
+  "skipped": 13,
+  "scored_candidates": 9488,
+  "correct_candidates": 7579,
+  "adapter_sha256": "3b7864e9dee2736bc5c1b5bc88b2ca1b3dbaa3de6c38300ff11ddf131eac60ab",
+  "elapsed_seconds": 46892.79,
+  "peak_cuda_mib": 22312
+}

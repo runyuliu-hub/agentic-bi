@@ -1,10 +1,33 @@
 # Agentic BI
 
-Shared, reproducible environment and BIRD dataset pipeline for the 11-785 project.
+CMU 11-785 final project — **Fine-tuning and Execution Feedback for Complex Text-to-SQL**.
+The system translates a natural-language question and a SQLite schema into SQL, then optionally uses execution feedback to repair or choose a query.
+
+## Final results
+
+All scores below use the same 500 BIRD Mini-Dev questions and the pinned official SQLite execution-accuracy (EX) evaluator.
+
+| Configuration | Correct / 500 | EX |
+| --- | ---: | ---: |
+| Round 1 zero-shot Llama-3-8B-Instruct | 114 | 22.8% |
+| Round 1 Kaggle QLoRA | 155 | 31.0% |
+| Round 1 QLoRA + one-pass repair | 169 | 33.8% |
+| Round 2 A2 — QLoRA + Schema V2 | 234 | 46.8% |
+| Round 2 A3 — A2 + one-pass repair | 242 | 48.4% |
+| Round 2 A4 — QLoRA + execution-based candidate selection | 248 | 49.6% |
+| GRPO final adapter, greedy | 254 | 50.8% |
+| GRPO + original A4 | 259 | 51.8% |
+| **GRPO + A4 + two-stage repair** | **260** | **52.0%** |
+
+The two final A4 runs share the same initial candidates. Two-stage repair improved the one-pass A4 run by one net question. These experiments use the trained GRPO adapter as-is.
+
+- [Final experiment workflow and reproduction commands](docs/FINAL_EXPERIMENTS.md)
+- [Archived score summaries and training curve](docs/final-results/)
+
 
 ## Cost-conscious workflow
 
-Environment setup and data validation run locally and do **not** require AWS or a GPU. The repository stores code and manifests only; BIRD data, database files, credentials, model weights, and outputs are ignored by Git.
+Environment setup and data validation run locally and do **not** require AWS or a GPU. The repository includes code, manifests, and compact evaluation summaries. BIRD data, database files, credentials, model weights, and per-question outputs stay outside Git.
 
 ```bash
 ./scripts/setup_environment.sh data
@@ -30,9 +53,7 @@ database_schemas   # profiles for the 11 Mini-Dev databases
 Section 8 implements the zero-shot Llama Baseline workflow; Section 10 displays saved
 official BIRD evaluation results and evaluates existing predictions when explicitly enabled.
 GPU inference and Baseline evaluation default to disabled. Use the `.venv-gpu` kernel on
-a prepared GPU host for inference. Sections 9 and 11 remain reserved for the team's
-proposed model and results.
-Generated data and figures remain ignored by Git.
+a prepared GPU host for inference. The final experiments use the scripts and evaluation protocol linked above. The notebook is an earlier preprocessing and baseline walkthrough.
 
 The official EX pipeline is integrated with read-only SQLite protection. The saved full
 Gold sanity check scored **498/500 (99.60%)** with a 30-second limit per Prediction/Gold pair;

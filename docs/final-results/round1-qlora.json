@@ -1,0 +1,38 @@
+{
+  "mode": "baseline",
+  "subset": "full",
+  "official_commit": "abd11b6db92a1c9f809b32f7564c7c71b34d67f0",
+  "sample_count": 500,
+  "metrics": {
+    "simple": {
+      "count": 148,
+      "correct": 72,
+      "ex_percent": 48.64864864864865
+    },
+    "moderate": {
+      "count": 250,
+      "correct": 62,
+      "ex_percent": 24.8
+    },
+    "challenging": {
+      "count": 102,
+      "correct": 21,
+      "ex_percent": 20.588235294117645
+    },
+    "overall": {
+      "count": 500,
+      "correct": 155,
+      "ex_percent": 31.0
+    }
+  },
+  "prediction_executed": 346,
+  "gold_executed": 344,
+  "failed_count": 345,
+  "generation_status_counts": {
+    "generated": 496,
+    "output_limit": 2,
+    "parse_error": 2
+  },
+  "sources_and_databases_unchanged": true,
+  "finished_at_utc": "2026-11-27T09:32:05.675657+00:00"
+}

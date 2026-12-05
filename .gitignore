@@ -1,5 +1,6 @@
 .DS_Store
 .venv/
+.venv-gpu/
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -9,6 +10,8 @@ dist/
 .ruff_cache/
 .env
 *.pem
+*.safetensors
+*.tar.gz
 
 # BIRD data, model weights, and generated outputs must not be committed.
 data/bird/

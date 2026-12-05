@@ -210,7 +210,7 @@ def prediction_record(item, config):
             "context_exceeded": None, "generated_token_count": 0, "is_mock": False}
 
 
-def generate_sql(item, runtime):
+def generate_sql(item, runtime, *, sample_seed=None):
     """Generate one candidate; keep failures, raw output, and timing without executing SQL."""
     config = runtime["config"]
     record = prediction_record(item, config)
@@ -231,10 +231,14 @@ def generate_sql(item, runtime):
         if input_length != report["input_token_count"]:
             raise ValueError("Context preflight and generation token lengths differ.")
         from transformers import GenerationConfig
+        sampling = {}
+        if sample_seed is not None:
+            torch.manual_seed(sample_seed)
+            sampling = {"temperature": 0.6, "top_p": 0.9}
         settings = GenerationConfig(
-            do_sample=False, num_beams=1, max_new_tokens=config.max_new_tokens,
+            do_sample=sample_seed is not None, num_beams=1, max_new_tokens=config.max_new_tokens,
             repetition_penalty=1.0, use_cache=True,
-            eos_token_id=runtime["eos_token_ids"], pad_token_id=tokenizer.pad_token_id,
+            eos_token_id=runtime["eos_token_ids"], pad_token_id=tokenizer.pad_token_id, **sampling,
         )
         torch.cuda.synchronize(model.device)
         with torch.inference_mode():
