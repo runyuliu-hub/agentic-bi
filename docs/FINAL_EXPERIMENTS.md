@@ -64,6 +64,20 @@ See [the learning curves](final-results/round2-learning-curves.png) for QLoRA lo
 
 The GRPO run initialized from Round 2 `best-step-564`, sampled four SQL candidates per training prompt, and updated only the LoRA weights when candidates had different execution rewards. The run resumed from `adapter-3600` and covered all 5,985 training prompts. The final integration archive preserves the final and intermediate adapters, run manifests, group logs, and greedy evaluations. The source used for final inference is in `scripts/run_integrated.py`; see the archive for the original launcher and logs.
 
+## Additional team comparisons
+
+The QLoRA repair study reused A2 and the same 57 failed queries. The confidence of the comparisons rests on that fixed trigger set and the same Mini-Dev scorer. The no-example baseline produced the same predictions and outcomes as A3.
+
+| QLoRA repair variant | Correct / 500 | EX |
+| --- | ---: | ---: |
+| No examples (A3) | 242 | 48.4% |
+| Fixed two examples | 243 | 48.6% |
+| Error-matched two examples | 243 | 48.6% |
+| Two-stage repair | 245 | 49.0% |
+| Two-stage repair with two examples | 244 | 48.8% |
+
+The alternative fine-tuning study reported 26.0% EX for prefix tuning, 43.2% for the width-32 bottleneck, 45.8% for the width-320 bottleneck, and 17.4% for last-layer fine-tuning. These are single-generation scores from the contributor report. The original run logs were on temporary storage and were unavailable for independent re-scoring.
+
 ## Committed evidence
 
 The [result summaries](final-results/) are the compact original evaluation summaries for the named runs. Individual gold or predicted SQL rows, model weights, credentials, and training databases are kept outside the repository. See [official evaluation setup](BIRD_EVALUATION.md) for evaluator input and data layout.
